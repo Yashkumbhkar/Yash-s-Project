@@ -1,0 +1,267 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f3f3f3;
+}
+
+.wrapper {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.card {
+    background: #fff;
+    width: 360px;
+    padding: 20px;
+    border-radius: 8px;
+}
+
+.heading {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.heading::before,
+.heading::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: #e5e5e5;
+}
+
+.heading span {
+    color: #ff5c7a;
+    font-weight: 600;
+    font-size: 18px;
+}
+
+.option {
+    border: 1px solid #ddd;
+    padding: 12px;
+    border-radius: 6px;
+    margin-bottom: 12px;
+    transition: all 0.25s ease;
+    cursor: pointer;
+    position: relative;
+}
+
+.option.active,
+.option:hover {
+    border: 2px solid #ff5c7a;
+    background: #fff6f8;
+}
+
+.option-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.left {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.unit {
+    font-weight: bold;
+}
+
+.discount {
+    background: #ff5c7a;
+    color: #fff;
+    font-size: 12px;
+    padding: 2px 6px;
+    border-radius: 3px;
+}
+
+.right {
+    text-align: right;
+}
+
+.price {
+    font-weight: bold;
+    display: block;
+}
+
+.old {
+    font-size: 12px;
+    color: #aaa;
+    text-decoration: line-through;
+}
+
+.popular {
+    background: #ff5c7a;
+    color: #fff;
+    font-size: 11px;
+    padding: 2px 6px;
+    border-radius: 3px;
+    margin-bottom: 4px;
+    display: inline-block;
+}
+
+.unit-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.left-section {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.radio {
+    width: 16px;
+    height: 16px;
+    border: 2px solid #ff5c7a;
+    border-radius: 50%;
+    position: relative;
+}
+
+.radio::after {
+    content: "";
+    width: 8px;
+    height: 8px;
+    background: #ff5c7a;
+    border-radius: 50%;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    display: none;
+}
+
+.option:hover .radio::after,
+.option.active .radio::after {
+    display: block;
+}
+
+.text .top {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.sub {
+    font-size: 12px;
+    color: #666;
+}
+
+.right-section {
+    text-align: right;
+}
+
+.variants {
+    margin-top: 10px;
+    padding-left: 25px;
+    display: none;
+    transition: all 0.3s ease;
+}
+
+.variant {
+    display: flex;
+    align-items: center;
+    margin-bottom: 8px;
+    gap: 8px;
+}
+
+.variant span {
+    font-size: 12px;
+}
+
+select {
+    padding: 4px;
+    font-size: 12px;
+}
+
+.summary {
+    display: flex;
+    justify-content: space-between;
+    margin: 15px 0;
+}
+
+.delivery {
+    color: #ff5c7a;
+}
+
+.btn {
+    width: 100%;
+    padding: 12px;
+    background: #ff5c7a;
+    border: none;
+    color: #fff;
+    font-size: 16px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.powered {
+    text-align: center;
+    font-size: 12px;
+    color: #aaa;
+    margin-top: 10px;
+}
+
+.most-popular-tag {
+    position: absolute;
+    top: -12px;
+    right: -2px;
+    background: #ff5c7a;
+    color: #fff;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 6px 14px 6px 22px;
+    border-radius: 4px;
+    line-height: 1;
+}
+
+.most-popular-tag::before {
+    content: "";
+    position: absolute;
+    left: -10px;
+    top: 0;
+    width: 0;
+    height: 0;
+    border-top: 12px solid transparent;
+    border-bottom: 12px solid transparent;
+    border-right: 10px solid #ff5c7a;
+}
+
+.most-popular-ribbon {
+    --f: 11px;
+    --r: 8px;
+    position: absolute;
+    top: -12px;
+    right: -2px;
+    background: #ff5c7a;
+    color: #fff;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 14px 1px 10px;
+    line-height: 1;
+    border-left: var(--f) solid rgba(0,0,0,0.25);
+    border-right: var(--f) solid rgba(0,0,0,0.25);
+    border-bottom: var(--r) solid transparent;
+    clip-path: polygon(
+        var(--f) 0,
+        calc(100% - var(--f)) 0,
+        100% var(--f),
+        calc(100% - var(--f)) var(--f),
+        calc(100% - var(--f)) 100%,
+        var(--f) 100%,
+        var(--f) var(--f),
+        0 var(--f)
+    );
+}
